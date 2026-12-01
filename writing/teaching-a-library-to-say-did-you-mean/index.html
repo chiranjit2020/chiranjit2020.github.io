@@ -1,0 +1,214 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#f9f9fd"><script>
+      (function () {
+        document.documentElement.classList.add('js');
+      })();
+    </script><link rel="icon" type="image/png" href="/logo-48.png"><link rel="apple-touch-icon" href="/logo-180.png"><meta name="generator" content="Astro v7.3.3"><title>Teaching a library to say “Did you mean...?” — Chiranjit Karmakar</title><meta name="description" content="One mistyped letter can waste an evening. Here is how Nyx notices the typo and guesses what you meant."><link rel="canonical" href="https://www.chiranjitkarmakar.com/writing/teaching-a-library-to-say-did-you-mean/"><!-- Open Graph --><meta property="og:type" content="article"><meta property="og:title" content="Teaching a library to say “Did you mean...?” — Chiranjit Karmakar"><meta property="og:description" content="One mistyped letter can waste an evening. Here is how Nyx notices the typo and guesses what you meant."><meta property="og:url" content="https://www.chiranjitkarmakar.com/writing/teaching-a-library-to-say-did-you-mean/"><meta property="og:image" content="https://www.chiranjitkarmakar.com/logo.png"><meta property="og:site_name" content="Chiranjit Karmakar — CODEWORM"><meta property="article:published_time" content="2026-12-02T00:00:00.000Z"><meta property="article:section" content="Programming"><meta property="article:tag" content="JavaScript"><meta property="article:tag" content="Algorithms"><meta property="article:tag" content="Nyx"><link rel="alternate" type="application/rss+xml" title="Chiranjit Karmakar — Writing" href="/rss.xml"><!-- Twitter --><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Teaching a library to say “Did you mean...?” — Chiranjit Karmakar"><meta name="twitter:description" content="One mistyped letter can waste an evening. Here is how Nyx notices the typo and guesses what you meant."><meta name="twitter:image" content="https://www.chiranjitkarmakar.com/logo.png"><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.CYDbzu1r.js"></script><style>.post-list{margin-top:var(--space-32);flex-direction:column;display:flex}.post-list>li{padding-block:var(--space-32);border-top:var(--border-width) solid var(--border)}.post-card{gap:var(--space-24);display:grid;position:relative}.post-card__thumb{aspect-ratio:16/9;background:var(--raw-ink);color:var(--raw-white);overflow:hidden}.post-card__thumb img{object-fit:cover;width:100%;height:100%}.post-card__thumb span{height:100%;padding:var(--space-24);font-family:var(--font-family-title);font-size:var(--fs-h3);align-items:flex-end;line-height:1;display:flex}.post-card__body{align-items:flex-start;gap:var(--space-12);flex-direction:column;min-width:0;display:flex}.post-card__meta{gap:var(--space-8) var(--space-16);flex-wrap:wrap;display:flex}.post-card__meta a{z-index:1;color:var(--foreground);text-decoration-color:var(--accent);text-decoration-thickness:2px;position:relative}.post-card__draft{background:var(--accent);color:var(--on-accent)}.post-card__link{color:inherit;text-decoration:none}.post-card__link:after{content:"";position:absolute;inset:0}.post-card:hover .post-card__link{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:3px}.post-card__excerpt{max-width:640px;color:var(--muted)}@media (width>=768px){.post-card{gap:var(--space-32);grid-template-columns:minmax(220px,360px) 1fr}}.blog-heading{margin-top:var(--space-16)}.blog-note{margin-top:var(--space-16);max-width:560px;color:var(--muted)}.blog-empty{margin-top:var(--space-48);color:var(--muted)}a.tag{min-height:32px;text-decoration:none}a.tag:hover,a.tag[aria-current]{background:var(--accent);border-color:var(--on-accent);color:var(--on-accent)}.search-form{gap:var(--space-8);max-width:560px;display:flex}.field{width:100%;min-width:0;min-height:44px;padding:var(--space-8) var(--space-12);font:inherit;color:var(--foreground);background:var(--surface-raised);border:var(--border-width) solid var(--border-strong);border-radius:0;font-size:1rem}.sr-only{clip-path:inset(50%);white-space:nowrap;width:1px;height:1px;position:absolute;overflow:hidden}
+</style><link rel="stylesheet" href="/_astro/BaseLayout.rJfuTeXN.css"><link rel="stylesheet" href="/_astro/SiteFooter.CSwGTnBb.css"><link rel="stylesheet" href="/_astro/_slug_.DhHBFA1E.css"><style>[data-astro-transition-scope="astro-typyj2n2-1"] { view-transition-name: site-header; }@layer astro { ::view-transition-old(site-header) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(site-header) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(site-header) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(site-header) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-typyj2n2-1"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-typyj2n2-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-typyj2n2-1"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-typyj2n2-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-typyj2n2-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-typyj2n2-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-typyj2n2-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-typyj2n2-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style></head><body><a class="skip-link" href="#main">Skip to content</a><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Teaching a library to say “Did you mean...?”","description":"One mistyped letter can waste an evening. Here is how Nyx notices the typo and guesses what you meant.","datePublished":"2026-12-02","dateModified":"2026-12-02","author":{"@type":"Person","name":"Chiranjit Karmakar","url":"https://www.chiranjitkarmakar.com/"},"publisher":{"@type":"Person","name":"Chiranjit Karmakar","url":"https://www.chiranjitkarmakar.com/"},"mainEntityOfPage":"https://www.chiranjitkarmakar.com/writing/teaching-a-library-to-say-did-you-mean/","articleSection":"Programming","keywords":"JavaScript, Algorithms, Nyx","wordCount":1303}</script><header data-astro-transition-persist="site-header" data-astro-transition-scope="astro-typyj2n2-1" class="site-header" data-astro-cid-fzpbxy5g><div class="container site-header__inner" data-astro-cid-fzpbxy5g><a class="site-header__brand" href="/" aria-label="Chiranjit Karmakar — home" data-astro-cid-fzpbxy5g><img class="site-header__logo" src="/logo-64.png" alt="" width="32" height="32" data-astro-cid-fzpbxy5g></a><nav aria-label="Primary" data-astro-cid-fzpbxy5g><ul class="site-header__nav" data-astro-cid-fzpbxy5g><li data-astro-cid-fzpbxy5g><a class="text-nav site-header__link" href="/work" data-astro-cid-fzpbxy5g>Work</a></li><li data-astro-cid-fzpbxy5g><a class="text-nav site-header__link" href="/lab" data-astro-cid-fzpbxy5g>Lab</a></li><li data-astro-cid-fzpbxy5g><a class="text-nav site-header__link" href="/writing" aria-current="page" data-astro-cid-fzpbxy5g>Writing</a></li><li data-astro-cid-fzpbxy5g><a class="text-nav site-header__link" href="/about" data-astro-cid-fzpbxy5g>About</a></li></ul></nav></div></header><!-- Outside <header>: the header's view-transition name makes it its own
+     stacking context, which would trap this fixed bar beneath page content. --><nav class="tabbar" aria-label="Primary (mobile)" data-astro-cid-fzpbxy5g><div class="tabbar__glass" aria-hidden="true" data-astro-cid-fzpbxy5g></div><div class="tabbar__edge" aria-hidden="true" data-astro-cid-fzpbxy5g><span class="tabbar__edge-side tabbar__edge-side--left" data-astro-cid-fzpbxy5g></span><svg class="tabbar__edge-notch" viewBox="0 0 120 68" data-astro-cid-fzpbxy5g><path class="tabbar__edge-line" d="M0 0.5H10C22 0.5 26 6 30 14A36 36 0 0 0 90 14C94 6 98 0.5 110 0.5H120" data-astro-cid-fzpbxy5g></path><path class="tabbar__edge-shine" d="M0 1.5H10C21.5 1.5 25.2 7 29.2 14.6A36 36 0 0 0 90.8 14.6C94.8 7 98.5 1.5 110 1.5H120" data-astro-cid-fzpbxy5g></path></svg><span class="tabbar__edge-side tabbar__edge-side--right" data-astro-cid-fzpbxy5g></span></div><ul class="tabbar__list" data-astro-cid-fzpbxy5g><li data-astro-cid-fzpbxy5g><a class="tabbar__link" href="/" data-astro-cid-fzpbxy5g><svg class="tabbar__icon" viewBox="0 0 24 24" aria-hidden="true" data-astro-cid-fzpbxy5g><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v11a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9"/></svg><span data-astro-cid-fzpbxy5g>Home</span></a></li><li data-astro-cid-fzpbxy5g><a class="tabbar__link" href="/lab" data-astro-cid-fzpbxy5g><svg class="tabbar__icon" viewBox="0 0 24 24" aria-hidden="true" data-astro-cid-fzpbxy5g><path d="M9 3h6"/><path d="M10 3v6.5L4.6 18.2A1.8 1.8 0 0 0 6.1 21h11.8a1.8 1.8 0 0 0 1.5-2.8L14 9.5V3"/><path d="M7.2 15h9.6"/></svg><span data-astro-cid-fzpbxy5g>Lab</span></a></li><li class="tabbar__center" data-astro-cid-fzpbxy5g><a class="tabbar__link tabbar__primary" href="/work" data-astro-cid-fzpbxy5g><svg class="tabbar__icon" viewBox="0 0 24 24" aria-hidden="true" data-astro-cid-fzpbxy5g><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg><span data-astro-cid-fzpbxy5g>Work</span></a></li><li data-astro-cid-fzpbxy5g><a class="tabbar__link" href="/writing" aria-current="page" data-astro-cid-fzpbxy5g><svg class="tabbar__icon" viewBox="0 0 24 24" aria-hidden="true" data-astro-cid-fzpbxy5g><path d="M12 20h9"/><path d="M16.4 3.6a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg><span data-astro-cid-fzpbxy5g>Writing</span></a></li><li data-astro-cid-fzpbxy5g><a class="tabbar__link" href="/about" data-astro-cid-fzpbxy5g><svg class="tabbar__icon" viewBox="0 0 24 24" aria-hidden="true" data-astro-cid-fzpbxy5g><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span data-astro-cid-fzpbxy5g>About</span></a></li></ul></nav><script type="module">function e(){let e=window.location.pathname;document.querySelectorAll(`.site-header__link, .tabbar__link`).forEach(t=>{let n=t.getAttribute(`href`);(n===`/`?e===`/`:n&&e.startsWith(n))?t.setAttribute(`aria-current`,`page`):t.removeAttribute(`aria-current`)})}e(),document.addEventListener(`astro:after-swap`,e);</script><main class="container section" id="main" data-astro-cid-7mn2gw7j><article class="post" data-astro-cid-7mn2gw7j><a class="link-arrow" href="/writing/"><span>Back to writing</span><span class="link-arrow__arrow" aria-hidden="true">→</span></a><p class="text-meta post-card__meta post__meta" data-astro-cid-7mn2gw7j><a href="/writing/category/programming/" data-astro-cid-7mn2gw7j>Programming</a><time datetime="2026-12-02" data-astro-cid-7mn2gw7j>2 December 2026</time><span data-astro-cid-7mn2gw7j>6 min read</span></p><h1 class="text-h1 blog-heading post__title" data-astro-cid-7mn2gw7j>Teaching a library to say “Did you mean...?”</h1><p class="text-body-lg blog-note post__excerpt" data-astro-cid-7mn2gw7j>One mistyped letter can waste an evening. Here is how Nyx notices the typo and guesses what you meant.</p><div class="post__layout post__layout--toc" data-astro-cid-7mn2gw7j><nav class="toc" aria-labelledby="toc-title" data-astro-cid-7mn2gw7j><p class="text-label" id="toc-title" data-astro-cid-7mn2gw7j>On this page</p><ol data-astro-cid-7mn2gw7j><li data-astro-cid-7mn2gw7j><a href="#how-far-apart-are-two-words" data-astro-cid-7mn2gw7j>How far apart are two words?</a></li><li data-astro-cid-7mn2gw7j><a href="#working-it-out" data-astro-cid-7mn2gw7j>Working it out</a></li><li data-astro-cid-7mn2gw7j><a href="#choosing-the-closest-word" data-astro-cid-7mn2gw7j>Choosing the closest word</a></li><li data-astro-cid-7mn2gw7j><a href="#where-do-the-choices-come-from" data-astro-cid-7mn2gw7j>Where do the choices come from?</a></li><li data-astro-cid-7mn2gw7j><a href="#not-every-mistake-is-a-spelling-mistake" data-astro-cid-7mn2gw7j>Not every mistake is a spelling mistake</a></li><li data-astro-cid-7mn2gw7j><a href="#where-it-still-gets-things-wrong" data-astro-cid-7mn2gw7j>Where it still gets things wrong</a></li><li data-astro-cid-7mn2gw7j><a href="#try-it" data-astro-cid-7mn2gw7j>Try it</a></li></ol></nav><div class="prose" data-astro-cid-7mn2gw7j><p>Here is a button and some jQuery. Clicking the button does nothing, and there is no error in the console. Can you see why?</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto;" tabindex="0" data-language="html"><code><span class="line"><span style="color:#0E1116">&lt;</span><span style="color:#024C1A">button</span><span style="color:#023B95"> id</span><span style="color:#0E1116">=</span><span style="color:#032563">"submit-btn"</span><span style="color:#0E1116">&gt;Save&lt;/</span><span style="color:#024C1A">button</span><span style="color:#0E1116">&gt;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#0E1116">&lt;</span><span style="color:#024C1A">script</span><span style="color:#0E1116">&gt;</span></span>
+<span class="line"><span style="color:#622CBC">  $</span><span style="color:#0E1116">(</span><span style="color:#032563">"#sumbit-btn"</span><span style="color:#0E1116">).</span><span style="color:#622CBC">on</span><span style="color:#0E1116">(</span><span style="color:#032563">"click"</span><span style="color:#0E1116">, save);</span></span>
+<span class="line"><span style="color:#0E1116">&lt;/</span><span style="color:#024C1A">script</span><span style="color:#0E1116">&gt;</span></span></code></pre>
+<p>The <code>m</code> and the <code>b</code> are the wrong way round. jQuery found no elements, so it added your click handler to none of them. That’s by design, and it’s often convenient. But if you started programming last week, you may spend the evening looking for a bug inside <code>save</code>, which never ran.</p>
+<p>Make the same mistake in <a href="/nyx/">Nyx</a>, and this appears in the console:</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Nyx: Nothing matches "#sumbit-btn".</span></span>
+<span class="line"><span>  -&gt; Did you mean "#submit-btn"?</span></span></code></pre>
+<p>It also adds the file and line number when it can work them out. There is no AI behind the message. It takes one old algorithm and some care about when to use it.</p>
+<h2 id="how-far-apart-are-two-words">How far apart are two words?</h2>
+<p>To suggest a word, you first need a way to say how close two words are. Nyx counts the smallest number of single-letter edits that turn one into the other. An edit is adding a letter, removing one, or changing one.</p>
+<table>
+<thead>
+<tr>
+<th>You typed</th>
+<th>You meant</th>
+<th>Edits</th>
+<th>What changed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>clik</code></td>
+<td><code>click</code></td>
+<td>1</td>
+<td>add <code>c</code></td>
+</tr>
+<tr>
+<td><code>cat</code></td>
+<td><code>cut</code></td>
+<td>1</td>
+<td>change <code>a</code> to <code>u</code></td>
+</tr>
+<tr>
+<td><code>sumbit</code></td>
+<td><code>submit</code></td>
+<td>2</td>
+<td>change <code>m</code> to <code>b</code>, and <code>b</code> to <code>m</code></td>
+</tr>
+</tbody>
+</table>
+<p>This number is called the <strong>Levenshtein distance</strong>, after Vladimir Levenshtein, who described it in the 1960s.</p>
+<h2 id="working-it-out">Working it out</h2>
+<p>There are many ways to turn one word into another, and we want the shortest. Trying them all would be far too slow. Instead, we solve small versions of the problem and build on them.</p>
+<p>Make a grid with <code>clik</code> down the side and <code>click</code> along the top. Each cell answers one small question: how many edits turn the letters so far on the side into the letters so far on the top?</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>–</th>
+<th>c</th>
+<th>l</th>
+<th>i</th>
+<th>c</th>
+<th>k</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>–</strong></td>
+<td>0</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>5</td>
+</tr>
+<tr>
+<td><strong>c</strong></td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+</tr>
+<tr>
+<td><strong>l</strong></td>
+<td>2</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+</tr>
+<tr>
+<td><strong>i</strong></td>
+<td>3</td>
+<td>2</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>k</strong></td>
+<td>4</td>
+<td>3</td>
+<td>2</td>
+<td>1</td>
+<td>1</td>
+<td><strong>1</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The top row is easy: going from nothing to <code>cli</code> means adding three letters. The left column is just as easy, because going from <code>cli</code> to nothing means removing three. Every other cell is the smallest of three choices:</p>
+<ul>
+<li>the cell above, plus 1, for removing a letter</li>
+<li>the cell to the left, plus 1, for adding a letter</li>
+<li>the cell diagonally up and left, plus 1 for changing a letter, or plus 0 if the letters already match</li>
+</ul>
+<p>The bottom-right cell is the answer for the whole words: 1.</p>
+<p>In code, you don’t need to keep the whole grid. Each row only looks at the row above it.</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto;" tabindex="0" data-language="js"><code><span class="line"><span style="color:#A0111F">function</span><span style="color:#622CBC"> distance</span><span style="color:#0E1116">(</span><span style="color:#702C00">a</span><span style="color:#0E1116">, </span><span style="color:#702C00">b</span><span style="color:#0E1116">) {</span></span>
+<span class="line"><span style="color:#A0111F">  let</span><span style="color:#0E1116"> row </span><span style="color:#A0111F">=</span><span style="color:#0E1116"> Array.</span><span style="color:#622CBC">from</span><span style="color:#0E1116">({ length: b.</span><span style="color:#023B95">length</span><span style="color:#A0111F"> +</span><span style="color:#023B95"> 1</span><span style="color:#0E1116"> }, (</span><span style="color:#702C00">_</span><span style="color:#0E1116">, </span><span style="color:#702C00">i</span><span style="color:#0E1116">) </span><span style="color:#A0111F">=&gt;</span><span style="color:#0E1116"> i);</span></span>
+<span class="line"><span style="color:#A0111F">  for</span><span style="color:#0E1116"> (</span><span style="color:#A0111F">let</span><span style="color:#0E1116"> i </span><span style="color:#A0111F">=</span><span style="color:#023B95"> 1</span><span style="color:#0E1116">; i </span><span style="color:#A0111F">&lt;=</span><span style="color:#0E1116"> a.</span><span style="color:#023B95">length</span><span style="color:#0E1116">; i</span><span style="color:#A0111F">++</span><span style="color:#0E1116">) {</span></span>
+<span class="line"><span style="color:#A0111F">    const</span><span style="color:#023B95"> next</span><span style="color:#A0111F"> =</span><span style="color:#0E1116"> [i];</span></span>
+<span class="line"><span style="color:#A0111F">    for</span><span style="color:#0E1116"> (</span><span style="color:#A0111F">let</span><span style="color:#0E1116"> j </span><span style="color:#A0111F">=</span><span style="color:#023B95"> 1</span><span style="color:#0E1116">; j </span><span style="color:#A0111F">&lt;=</span><span style="color:#0E1116"> b.</span><span style="color:#023B95">length</span><span style="color:#0E1116">; j</span><span style="color:#A0111F">++</span><span style="color:#0E1116">) {</span></span>
+<span class="line"><span style="color:#A0111F">      const</span><span style="color:#023B95"> same</span><span style="color:#A0111F"> =</span><span style="color:#0E1116"> a[i </span><span style="color:#A0111F">-</span><span style="color:#023B95"> 1</span><span style="color:#0E1116">] </span><span style="color:#A0111F">===</span><span style="color:#0E1116"> b[j </span><span style="color:#A0111F">-</span><span style="color:#023B95"> 1</span><span style="color:#0E1116">];</span></span>
+<span class="line"><span style="color:#0E1116">      next[j] </span><span style="color:#A0111F">=</span><span style="color:#0E1116"> Math.</span><span style="color:#622CBC">min</span><span style="color:#0E1116">(</span></span>
+<span class="line"><span style="color:#0E1116">        row[j] </span><span style="color:#A0111F">+</span><span style="color:#023B95"> 1</span><span style="color:#0E1116">,                  </span><span style="color:#66707B">// remove a letter</span></span>
+<span class="line"><span style="color:#0E1116">        next[j </span><span style="color:#A0111F">-</span><span style="color:#023B95"> 1</span><span style="color:#0E1116">] </span><span style="color:#A0111F">+</span><span style="color:#023B95"> 1</span><span style="color:#0E1116">,             </span><span style="color:#66707B">// add a letter</span></span>
+<span class="line"><span style="color:#0E1116">        row[j </span><span style="color:#A0111F">-</span><span style="color:#023B95"> 1</span><span style="color:#0E1116">] </span><span style="color:#A0111F">+</span><span style="color:#0E1116"> (same </span><span style="color:#A0111F">?</span><span style="color:#023B95"> 0</span><span style="color:#A0111F"> :</span><span style="color:#023B95"> 1</span><span style="color:#0E1116">)  </span><span style="color:#66707B">// change a letter, or keep it</span></span>
+<span class="line"><span style="color:#0E1116">      );</span></span>
+<span class="line"><span style="color:#0E1116">    }</span></span>
+<span class="line"><span style="color:#0E1116">    row </span><span style="color:#A0111F">=</span><span style="color:#0E1116"> next;</span></span>
+<span class="line"><span style="color:#0E1116">  }</span></span>
+<span class="line"><span style="color:#A0111F">  return</span><span style="color:#0E1116"> row[b.</span><span style="color:#023B95">length</span><span style="color:#0E1116">];</span></span>
+<span class="line"><span style="color:#0E1116">}</span></span></code></pre>
+<p>The version in Nyx does the same thing with a single row, and turns both words to lower case first. I’ve used two rows here because they’re easier to follow.</p>
+<h2 id="choosing-the-closest-word">Choosing the closest word</h2>
+<p>Now compare the typo with every word it could have been, and keep the one with the smallest distance.</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto;" tabindex="0" data-language="js"><code><span class="line"><span style="color:#A0111F">function</span><span style="color:#622CBC"> closest</span><span style="color:#0E1116">(</span><span style="color:#702C00">word</span><span style="color:#0E1116">, </span><span style="color:#702C00">choices</span><span style="color:#0E1116">) {</span></span>
+<span class="line"><span style="color:#A0111F">  let</span><span style="color:#0E1116"> best </span><span style="color:#A0111F">=</span><span style="color:#023B95"> null</span><span style="color:#0E1116">;</span></span>
+<span class="line"><span style="color:#A0111F">  let</span><span style="color:#0E1116"> bestScore </span><span style="color:#A0111F">=</span><span style="color:#023B95"> Infinity</span><span style="color:#0E1116">;</span></span>
+<span class="line"><span style="color:#A0111F">  for</span><span style="color:#0E1116"> (</span><span style="color:#A0111F">const</span><span style="color:#023B95"> choice</span><span style="color:#A0111F"> of</span><span style="color:#0E1116"> choices) {</span></span>
+<span class="line"><span style="color:#A0111F">    const</span><span style="color:#023B95"> d</span><span style="color:#A0111F"> =</span><span style="color:#622CBC"> distance</span><span style="color:#0E1116">(word, choice);</span></span>
+<span class="line"><span style="color:#A0111F">    if</span><span style="color:#0E1116"> (d </span><span style="color:#A0111F">&lt;</span><span style="color:#0E1116"> bestScore) {</span></span>
+<span class="line"><span style="color:#0E1116">      bestScore </span><span style="color:#A0111F">=</span><span style="color:#0E1116"> d;</span></span>
+<span class="line"><span style="color:#0E1116">      best </span><span style="color:#A0111F">=</span><span style="color:#0E1116"> choice;</span></span>
+<span class="line"><span style="color:#0E1116">    }</span></span>
+<span class="line"><span style="color:#0E1116">  }</span></span>
+<span class="line"><span style="color:#A0111F">  const</span><span style="color:#023B95"> allowed</span><span style="color:#A0111F"> =</span><span style="color:#0E1116"> Math.</span><span style="color:#622CBC">max</span><span style="color:#0E1116">(</span><span style="color:#023B95">2</span><span style="color:#0E1116">, Math.</span><span style="color:#622CBC">floor</span><span style="color:#0E1116">(word.</span><span style="color:#023B95">length</span><span style="color:#A0111F"> /</span><span style="color:#023B95"> 3</span><span style="color:#0E1116">));</span></span>
+<span class="line"><span style="color:#A0111F">  return</span><span style="color:#0E1116"> bestScore </span><span style="color:#A0111F">&lt;=</span><span style="color:#0E1116"> allowed </span><span style="color:#A0111F">?</span><span style="color:#0E1116"> best </span><span style="color:#A0111F">:</span><span style="color:#023B95"> null</span><span style="color:#0E1116">;</span></span>
+<span class="line"><span style="color:#0E1116">}</span></span></code></pre>
+<p>The last two lines matter most. Something is always the closest, even when it isn’t close at all. Without a limit, Nyx would answer every mistake with a confident wrong guess, and a wrong hint is worse than none. So it allows one edit for every three letters, and never fewer than two. <code>sumbit-btn</code> has ten letters, so it gets three edits, and it only needs two.</p>
+<p>Why never fewer than two? Because swapping two neighbouring letters is such a common slip, and Levenshtein counts a swap as two edits.</p>
+<p>If nothing is close enough, Nyx doesn’t guess. It tells you to check the spelling, or to run the code after the element exists.</p>
+<h2 id="where-do-the-choices-come-from">Where do the choices come from?</h2>
+<p>For selectors, from your own page. When <code>#sumbit-btn</code> matches nothing, Nyx goes through every element and collects the ids, classes and tag names that are really there. The symbol in front says which list to use: ids for <code>#</code>, classes for <code>.</code>, and tags for neither. It can only suggest something that exists.</p>
+<p>This work happens only when a search finds nothing, so a selector that matches doesn’t pay for it.</p>
+<p>Event names come from a list inside Nyx, which is how <code>.on("clik", ...)</code> gets <code>Did you mean "click"?</code>. There is one exception: a name containing a dash or a colon, such as <code>user-login</code>, is left alone, because it’s probably an event you made up yourself.</p>
+<h2 id="not-every-mistake-is-a-spelling-mistake">Not every mistake is a spelling mistake</h2>
+<p>A very common beginner slip has perfect spelling:</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto;" tabindex="0" data-language="js"><code><span class="line"><span style="color:#622CBC">nyx</span><span style="color:#0E1116">(</span><span style="color:#032563">"#card"</span><span style="color:#0E1116">) </span><span style="color:#66707B">// but the page has class="card"</span></span></code></pre>
+<p>If Nyx only measured distance, it would search the ids, where the right answer isn’t. So before it looks for typos, it checks for the right name with the wrong symbol:</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Nyx: No element has the id "card", but some have the class "card".</span></span>
+<span class="line"><span>  -&gt; Use ".card" instead of "#card".</span></span></code></pre>
+<p>It also notices a forgotten <code>#</code> or <code>.</code>. And before any of that, it checks whether the page is still loading, because then your spelling may be fine and your code is simply early.</p>
+<p>The order of these checks matters. The distance function is the clever part, but good error messages depend more on listing the mistakes people really make, and testing for the likeliest first.</p>
+<h2 id="where-it-still-gets-things-wrong">Where it still gets things wrong</h2>
+<p>Very short names are the weak spot. If your page has an element with the id <code>map</code> and you ask for <code>#nav</code>, Nyx says:</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Nyx: Nothing matches "#nav".</span></span>
+<span class="line"><span>  -&gt; Did you mean "#map"?</span></span></code></pre>
+<p>You almost certainly didn’t. But <code>nav</code> and <code>map</code> are two edits apart, and two is always allowed, even when that’s most of the word. A limit that shrinks for short names would stop this, but then it would miss real swaps in them. Counting a swap as one edit, as a variant called Damerau–Levenshtein does, would let the limit be lower.</p>
+<p>It also only checks simple selectors. For something like <code>.list &gt; .itm</code>, it tells you nothing matched but doesn’t guess which part is wrong.</p>
+<h2 id="try-it">Try it</h2>
+<p>If you’re learning, build this yourself. Take the two functions above, give <code>closest</code> a list of city names, and type one badly. Then try to break it: use very short words, or two names equally far from your typo. Deciding what it should do then is the interesting part.</p>
+<p>You can also see it working in the <a href="/nyx/">Nyx documentation</a>, which has examples you can edit on the page. Misspell something on purpose. The code is <a href="https://github.com/chiranjit2020/nyx">on GitHub</a>.</p>
+</div></div><footer class="post__footer" data-astro-cid-7mn2gw7j><ul class="tag-list" aria-label="Tags" data-astro-cid-7mn2gw7j><li data-astro-cid-7mn2gw7j><a class="tag" href="/writing/tag/javascript/" data-astro-cid-7mn2gw7j>JavaScript</a></li><li data-astro-cid-7mn2gw7j><a class="tag" href="/writing/tag/algorithms/" data-astro-cid-7mn2gw7j>Algorithms</a></li><li data-astro-cid-7mn2gw7j><a class="tag" href="/writing/tag/nyx/" data-astro-cid-7mn2gw7j>Nyx</a></li></ul><button class="btn btn-secondary" type="button" data-copy-link="https://www.chiranjitkarmakar.com/writing/teaching-a-library-to-say-did-you-mean/" data-astro-cid-7mn2gw7j>Copy link</button></footer></article><nav class="siblings" aria-label="More posts" data-astro-cid-7mn2gw7j><a href="/writing/why-learn-programming-in-2027/" rel="prev" data-astro-cid-7mn2gw7j><span class="text-meta" data-astro-cid-7mn2gw7j>Older</span><span class="text-h3" data-astro-cid-7mn2gw7j>Why learning programming is still relevant in 2027</span></a></nav></main><footer class="site-footer section-inverse" data-astro-cid-nns7i3if><div class="container site-footer__inner" data-astro-cid-nns7i3if><div data-astro-cid-nns7i3if><p class="text-label" data-astro-cid-nns7i3if>Contact</p><p class="text-body-lg site-footer__lead" data-astro-cid-nns7i3if>Here's how to reach me.</p><ul class="site-footer__links" data-astro-cid-nns7i3if><li data-astro-cid-nns7i3if><a class="link-underline" href="mailto:info@chiranjitkarmakar.com" data-astro-cid-nns7i3if>info@chiranjitkarmakar.com</a></li><li data-astro-cid-nns7i3if><a class="link-underline" href="https://github.com/chiranjit2020" target="_blank" rel="noopener noreferrer" data-astro-cid-nns7i3if>GitHub</a></li><li data-astro-cid-nns7i3if><a class="link-underline" href="https://www.linkedin.com/in/chiranjit-karmakar-6b8639203" target="_blank" rel="noopener noreferrer" data-astro-cid-nns7i3if>LinkedIn</a></li></ul></div><div class="site-footer__bottom" data-astro-cid-nns7i3if><p class="text-meta site-footer__meta" data-astro-cid-nns7i3if>© 2026 Chiranjit Karmakar · CODEWORM</p></div></div></footer><script type="module">function e(){let e=document.querySelectorAll(`[data-reveal]:not(.is-visible)`);if(e.length===0)return;let t=()=>e.forEach(e=>e.classList.add(`is-visible`)),n=window.matchMedia(`(prefers-reduced-motion: reduce)`).matches;if(!(`IntersectionObserver`in window)||n){t();return}let r=new IntersectionObserver(e=>{for(let t of e)t.isIntersecting&&(t.target.classList.add(`is-visible`),r.unobserve(t.target))},{threshold:.15,rootMargin:`0px 0px -40px 0px`});e.forEach(e=>r.observe(e)),setTimeout(()=>{r.disconnect(),t()},1e3)}document.addEventListener(`astro:page-load`,e);</script></body></html><script type="module">async function e(e,t){let n=e.dataset.label??=e.textContent??``;try{await navigator.clipboard.writeText(t),e.textContent=`Copied`}catch{e.textContent=`Copy failed`}setTimeout(()=>e.textContent=n,2e3)}document.addEventListener(`astro:page-load`,()=>{document.querySelectorAll(`[data-copy-link]`).forEach(t=>{t.onclick=()=>e(t,t.dataset.copyLink)}),document.querySelectorAll(`.prose pre`).forEach(t=>{let n=document.createElement(`div`);n.className=`code`,t.replaceWith(n);let r=document.createElement(`button`);r.type=`button`,r.className=`code__copy`,r.textContent=`Copy`,r.onclick=()=>e(r,t.textContent??``),n.append(t,r)}),document.querySelectorAll(`.prose > table`).forEach(e=>{let t=document.createElement(`div`);t.className=`table-scroll`,t.tabIndex=0,t.setAttribute(`role`,`region`),t.setAttribute(`aria-label`,`Table`),e.replaceWith(t),t.append(e)})});</script>
