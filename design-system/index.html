@@ -2,15 +2,15 @@
       (function () {
         var root = document.documentElement;
         root.classList.add('js');
-        // Sunrise and sunset in Kolkata are worked out here, to within a few minutes, so the sky is
-        // right before the first paint and without any network. IST is 5:30 ahead of UTC all year.
+        // The city keeps the visitor's own time: when it is evening where they are, it is evening here. The sun rises and
+        // sets by their clock at the hours it would in Kolkata, worked out here so the sky is right before the first paint.
         var at = function (date) {
-          var ist = new Date((date ? date.getTime() : Date.now()) + 198e5), rad = Math.PI / 180;
-          var day = (Date.UTC(ist.getUTCFullYear(), ist.getUTCMonth(), ist.getUTCDate()) - Date.UTC(ist.getUTCFullYear(), 0, 0)) / 864e5;
+          var when = date || new Date(), here = new Date(when.getTime() - when.getTimezoneOffset() * 6e4), rad = Math.PI / 180;
+          var day = (Date.UTC(here.getUTCFullYear(), here.getUTCMonth(), here.getUTCDate()) - Date.UTC(here.getUTCFullYear(), 0, 0)) / 864e5;
           var tilt = -23.44 * rad * Math.cos((2 * Math.PI * (day + 10)) / 365), lat = 22.57 * rad, b = (2 * Math.PI * (day - 81)) / 364;
           var noon = 720 - 4 * (88.36 - 82.5) - (9.87 * Math.sin(2 * b) - 7.53 * Math.cos(b) - 1.5 * Math.sin(b));
           var half = (4 / rad) * Math.acos((Math.sin(-0.833 * rad) - Math.sin(lat) * Math.sin(tilt)) / (Math.cos(lat) * Math.cos(tilt)));
-          var rise = noon - half, set = noon + half, now = ist.getUTCHours() * 60 + ist.getUTCMinutes();
+          var rise = noon - half, set = noon + half, now = here.getUTCHours() * 60 + here.getUTCMinutes();
           var from = rise - 50, to = set + 15, sun = now >= from && now < to;
           return {
             sky: !sun ? (now >= to && now < set + 165 ? 'evening' : 'night') : now < rise + 60 ? 'dawn' : now < set - 75 ? 'day' : 'dusk',
