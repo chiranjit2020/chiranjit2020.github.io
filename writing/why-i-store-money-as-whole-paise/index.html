@@ -15,20 +15,25 @@
           return {
             sky: !sun ? (now >= to && now < set + 165 ? 'evening' : 'night') : now < rise + 60 ? 'dawn' : now < set - 75 ? 'day' : 'dusk',
             up: sun ? 'sun' : 'moon',
+            // Minutes past midnight, and whether the city has gone to bed
+            minute: now, late: now < 240,
             // How far across the sky it is, 0 to 1
             along: sun ? (now - from) / (to - from) : ((now - to + 1440) % 1440) / (1440 - to + from),
           };
         };
         // ?sky=dusk&weather=storm shows any sky, to see how it looks
         var asked = new URLSearchParams(location.search), sky = asked.get('sky'), weather = asked.get('weather');
-        if (!/^(dawn|day|dusk|evening|night)$/.test(sky)) sky = null;
+        if (!/^(dawn|day|dusk|evening|night|midnight)$/.test(sky)) sky = null;
+        var late = sky === 'midnight';
+        if (late) sky = 'night';
         if (!/^(clear|cloudy|fog|rain|storm)$/.test(weather)) weather = null;
         var kolkata = (window.kolkata = {
-          at: at, held: !!sky, preview: weather,
+          at: at, held: !!sky, preview: weather, late: sky ? late : at().late,
           follow: function () {
-            var next = at().sky;
-            if (kolkata.held || next === root.dataset.sky) return;
-            root.dataset.sky = next;
+            var next = at();
+            if (kolkata.held || (next.sky === root.dataset.sky && next.late === kolkata.late)) return;
+            root.dataset.sky = next.sky;
+            kolkata.late = next.late;
             dispatchEvent(new Event('skychange'));
           },
         });
